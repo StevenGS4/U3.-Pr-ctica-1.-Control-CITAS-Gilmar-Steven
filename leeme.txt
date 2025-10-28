@@ -1,0 +1,79 @@
+📄 leeme.txt
+
+📘 Nombre del Proyecto  
+U3. Práctica 1. Control CITAS
+
+👨‍💻 Autor  
+Gilmar Steven Gallaga Montero  
+No. Control: 21400681  
+Materia: Desarrollo de Aplicaciones Multiplataforma  
+Grupo: 5° “B” – Ingeniería en Sistemas Computacionales  
+
+📝 Descripción General  
+Desarrollé una aplicación móvil con Flutter que funciona como una agenda personal para registrar contactos y programar citas o eventos con ellos.  
+Toda la información se almacena localmente usando SQLite, lo que permite manejarla sin conexión a internet.  
+
+La app cuenta con tres secciones principales:  
+- Personas: donde puedo agregar, editar o eliminar contactos.  
+- Citas: donde registro las citas, seleccionando la persona, fecha, hora y notas.  
+- Hoy: muestra automáticamente las citas del día actual y las próximas, ordenadas por fecha.  
+
+Cuidé el diseño para que fuera agradable, sencillo de usar y con una estructura moderna basada en un BottomNavigationBar.  
+
+⚙️ Configuración del Proyecto  
+El proyecto no necesita permisos especiales ni modificaciones al AndroidManifest.xml.  
+Solo es necesario instalar las dependencias que se incluyen en el archivo pubspec.yaml y ejecutar los comandos normales para correr una app en Flutter.  
+
+📦 Dependencias (pubspec.yaml)  
+Para que funcione correctamente, deben estar declaradas las siguientes librerías:
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.19.0
+  sqflite: ^2.3.0
+  path: ^1.8.3
+
+Después de agregarlas, se ejecuta:
+
+flutter pub get
+
+💾 Base de Datos SQLite  
+La base de datos se crea automáticamente la primera vez que se ejecuta la aplicación.  
+Definí dos tablas relacionadas por llave foránea:
+
+PERSONAS  
+- IDPERSONA → entero auto incrementable  
+- NOMBRE → texto  
+- TELEFONO → texto  
+
+CITAS  
+- IDCITA → entero auto incrementable  
+- LUGAR → texto  
+- FECHA → texto (YYYY-MM-DD)  
+- HORA → texto (HH:mm)  
+- ANOTACIONES → texto  
+- IDPERSONA → entero (relación con la tabla PERSONAS)
+
+🖥️ Estructura y Diseño  
+La interfaz está organizada en tres pantallas:  
+1. Personas: para gestionar los contactos.  
+2. Citas: para registrar o editar citas asociadas a una persona.  
+3. Hoy: para mostrar las citas activas o próximas.  
+
+Usé colores indigo y grises suaves, con formularios validados, campos ordenados y bordes redondeados.  
+La idea fue lograr un diseño limpio y funcional, similar al estilo de una agenda digital moderna.
+
+🚀 Ejecución  
+Para probar el proyecto:  
+1. Abrirlo en Android Studio.  
+2. Instalar las dependencias:  
+   flutter pub get  
+3. Ejecutar la app:  
+   flutter run  
+4. Correrla en un emulador o dispositivo físico.
+
+🔑 API Keys  
+No se requiere ninguna clave ni conexión externa. Todo se maneja de forma local.
+
+
